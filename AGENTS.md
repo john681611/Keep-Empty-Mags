@@ -16,7 +16,7 @@ All artifacts live in `docs/sdlc/`.
 | 1 Plan | `docs/sdlc/intent.md` | Accepted and committed |
 | 2 Design | `docs/sdlc/spec.md` | Accepted and committed |
 | 3 Build prep | `docs/sdlc/plan.md` + finish this AGENTS.md | Accepted and committed |
-| 3 Build onward | code, tests | **In progress: tasks 1-2 done; task 2b (spikes S6 speed, S7 part-filled drop) next** |
+| 3 Build onward | code, tests | **In progress: tasks 1-5 done locally; task 7 (acceptance: local, then multiplayer) next** |
 
 Rules for the stages:
 - Do not write any mod code until the user accepts `plan.md`.
@@ -57,6 +57,11 @@ the user to sign off its "Done when" check, then commit.
 - Design (spike gate result, spec section 8): vanilla reload runs unchanged,
   then the empty magazine is picked up from the ground. Combat reload (double
   tap R) always drops. Test locally first; multiplayer comes later (user request).
+
+- Input configs (`chimeraInputCommon.conf`, `keyBindingMenu.conf`) load only at
+  startup: after changing them the user must restart Workbench, F7 is not enough.
+- The `spike` branch is kept as an archive (`spike.md` cites its commits). Never
+  merge it.
 
 ## Vanilla reference files
 
