@@ -258,7 +258,7 @@ Changes to requirements:
 ### 8.1 Additions after local testing (user requests)
 
 - **Drop notification:** when a combat reload drops the magazine, the local
-  player sees a vanilla-style notification naming it and its state: "<magazine name> dropped (empty|partial|full)". It uses vanilla `SCR_NotificationInventoryItemName` with the
+  player sees a vanilla-style notification naming it and its state: "Empty|Partial|Full <magazine name> dropped". It uses vanilla `SCR_NotificationInventoryItemName` with the
   magazine's replication ID, a `modded enum ENotification` value
   `KEM_MAGAZINE_DROPPED`, and a `Configs/Notifications/Notifications.conf`
   override (the same approach as ACE Anvil).
