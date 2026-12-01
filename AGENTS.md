@@ -1,7 +1,9 @@
 # Agent notes: Keep Empty Mags
 
 An Arma Reforger addon that keeps the empty magazine when the player reloads.
-It is a local nested git repo (branch `main`) with no GitHub remote yet. The
+It is a nested git repo (branch `main`), public at
+https://github.com/john681611/Keep-Empty-Mags (remote `origin`). The local
+`spike` branch is an archive and is never pushed. The
 root `INF_Insurgency_FIA` repo ignores this folder.
 
 ## Process: AI-native SDLC playbook
@@ -22,8 +24,7 @@ Rules for the stages:
 - Do not write any mod code until the user accepts `plan.md`.
 - The user signs off each artifact before you commit it as accepted. Use
   `ask_user` for reviews.
-- Commit after each accepted artifact. The user has not asked for a GitHub
-  remote yet.
+- Commit after each accepted artifact, and push `main` when a set of changes is done.
 
 ## Next step: Stage 3 (Build)
 
