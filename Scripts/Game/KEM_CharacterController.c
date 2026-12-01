@@ -7,12 +7,7 @@ modded class SCR_CharacterControllerComponent
 		super.OnPrepareControls(owner, am, dt, player);
 
 		if (player && KEM_Settings.COMBAT_RELOAD_ENABLED)
-		{
 			am.ActivateContext(KEM_Settings.COMBAT_RELOAD_CONTEXT);
-			// KEM_DEBUG: remove after the double tap is confirmed.
-			if (am.GetActionTriggered(KEM_Settings.COMBAT_RELOAD_ACTION))
-				Print(string.Format("[KEM_DEBUG] action triggered (polled), context active=%1", am.IsContextActive(KEM_Settings.COMBAT_RELOAD_CONTEXT)), LogLevel.WARNING);
-		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -36,9 +31,6 @@ modded class SCR_CharacterControllerComponent
 	//------------------------------------------------------------------------------------------------
 	protected void KEM_ActionCombatReload(float value = 0.0, EActionTrigger trigger = 0)
 	{
-		// KEM_DEBUG: remove after the double tap is confirmed.
-		Print("[KEM_DEBUG] combat reload listener fired", LogLevel.WARNING);
-
 		CharacterAnimationComponent animation = GetAnimationComponent();
 		if (!animation)
 			return;

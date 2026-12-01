@@ -14,6 +14,7 @@ TUNING = {
     "COMBAT_RELOAD_CONTEXT": r'string COMBAT_RELOAD_CONTEXT = "KEM_\w+"',
 }
 INPUT_CONF = ROOT / "Configs" / "System" / "chimeraInputCommon.conf"
+MENU_CONF = ROOT / "Configs" / "System" / "keyBindingMenu.conf"
 
 
 def setting(name):
@@ -76,6 +77,14 @@ class KeepEmptyMagsContractTests(unittest.TestCase):
         self.assertIn('Input "keyboard:KC_R"', text)
         self.assertIn('Input "gamepad0:x"', text)
         self.assertEqual(text.count("Filter InputFilterDoubleClick"), 2)
+
+    def test_controls_menu_lists_the_combat_reload_in_its_own_category(self):
+        # Reusing a vanilla category ID adds a second, nameless category instead of merging into it.
+        text = MENU_CONF.read_text()
+        categories = re.findall(r'SCR_KeyBindingCategory "\{([0-9A-F]{16})\}" \{\s*m_sName "(\w+)"', text)
+        self.assertEqual(len(categories), 1)
+        self.assertNotEqual(categories[0][0], "6B02FB1C73CB4D61")
+        self.assertEqual(re.findall(r'm_sActionName "(\w+)"', text), [setting("COMBAT_RELOAD_ACTION")])
 
     def test_scripts_use_kem_prefix(self):
         for path in SCRIPTS.rglob("*.c"):
