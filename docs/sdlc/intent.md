@@ -67,3 +67,21 @@ alternate input needs, and AI reload behaviour.
 4. Which reload code paths drop the magazine (player script or engine), and can
    they be hooked without replacing the vanilla reload? How should the extra
    second be added (a delay or a longer animation)?
+
+## Note: how the result differs (added at wrap-up)
+
+The intent stands, but the build changed some decisions. See spec.md
+section 8 and spike.md for the reasons.
+
+- **No extra reload time.** The keep reload is as fast as vanilla, because a
+  part-filled magazine already goes back to inventory at no time cost (user
+  decision).
+- **The alternate input became "Reload and drop magazine".** Default double tap
+  R, gamepad double tap X, rebindable. It always drops the magazine (empty,
+  part-filled or full) and shows a notification of what was dropped. It is
+  behind an internal flag.
+- **No faster reload.** Not possible without new animations and graph
+  overrides (spike S6). Tabled.
+- **Translated** into all 13 game languages.
+- **Order:** the user chose to publish before the multiplayer tests (success
+  criterion "works on a dedicated server" is still to be verified).

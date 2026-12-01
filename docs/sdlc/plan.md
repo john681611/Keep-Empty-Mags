@@ -180,3 +180,7 @@ Source: [spike.md](spike.md) and spec section 8. Status: accepted.
 - **Task 8 addition:** before publishing, move all player-facing text to a
   string table (`#KEM_...` keys, like ACE's `#ACE_...`) and translate it into
   every game language.
+- **Order change (user decision):** task 8 (wrap-up) and publishing come
+  before task 7's multiplayer tests.
+- **Task 8 status:** translations done (13 languages), README written,
+  intent.md note added.
