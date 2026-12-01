@@ -212,9 +212,12 @@ Source: [spike.md](spike.md). Status: accepted.
    - Part-filled: vanilla puts it back in inventory. When the reload ends, the
      mod takes that magazine out of inventory onto the ground at the player's
      feet (user decision: dropping at the end of the reload is acceptable).
-   - Faster: if spike S6 finds a way, the combat reload also plays faster. How
-     much faster is tuned later with a constant, keeping the movement
-     believable. If S6 finds no way, it ships at vanilla speed.
+   - Speed: **no speed-up** (spike S6 found no way without overriding the
+     vanilla animation graphs; user decision). The combat reload plays at
+     vanilla speed. Its only difference is that it always drops the magazine.
+   - The combat reload sits behind an internal feature flag,
+     `KEM_Settings.COMBAT_RELOAD_ENABLED` (on by default), so it can be turned
+     off without other code changes.
    - If double tap R does not work well in play, other inputs are reconsidered
      (for example hold R).
 5. To support the combat reload, the watch starts for **every** reload of the
@@ -245,8 +248,9 @@ Changes to requirements:
   accepts it is checked in the acceptance tests. If it does not, the server does
   the pick-up instead (old section 3.5).
 - **R3 changed:** `KEM_FastReload` becomes `KEM_CombatReload`. It always drops
-  the magazine (empty or part-filled) and is faster if S6 allows. Defaults:
-  double tap R, double tap X. Players can rebind it.
+  the magazine (empty or part-filled) and plays at vanilla speed. Defaults:
+  double tap R, double tap X. Players can rebind it. It is behind the internal
+  flag `COMBAT_RELOAD_ENABLED`.
 - Risks K1, K3, K4 and K6 no longer apply. K2 (detach drops to ground) became
-  the design. New risk K7: no way to speed up the reload without editing the
-  animation graph (S6).
+  the design. K7 (no speed-up without graph edits) was confirmed by S6, and
+  the speed-up was dropped.

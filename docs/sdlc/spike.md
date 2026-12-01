@@ -39,3 +39,10 @@ request: get it working locally first.
 Neither spec design 3.1 (hold back R) nor fallback 3.4 (hold R) is needed. The
 user chose **"vanilla reload, then pick up"** (spec amendment, section 8).
 Multiplayer and dedicated server checks move to the acceptance stage.
+
+## Task 2b: S6 and S7
+
+| Spike | Result |
+|---|---|
+| S6 reload speed | **Not feasible without a heavy override.** `player_main.agr` has no reload speed or play-rate variable. The reload runs through the `CMD_Weapon_Reload` command, with animations chosen per weapon type (`player_main_*.asi`). Speeding it up means overriding the vanilla player graph, and likely each weapon's graph too. That breaks with game updates and clashes with other mods. **User decision: no speed-up for now.** |
+| S7 part-filled drop | **Works.** After the vanilla reload ends, the part-filled magazine is back in inventory. `SCR_InventoryStorageManagerComponent.TryRemoveItemFromInventory(mag)` drops it on the ground at the player's feet. Seen twice (18/30, 17/30), with the reload ending at about 3.1 s. |
