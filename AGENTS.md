@@ -16,7 +16,7 @@ All artifacts live in `docs/sdlc/`.
 | 1 Plan | `docs/sdlc/intent.md` | Accepted and committed |
 | 2 Design | `docs/sdlc/spec.md` | Accepted and committed |
 | 3 Build prep | `docs/sdlc/plan.md` + finish this AGENTS.md | Accepted and committed |
-| 3 Build onward | code, tests | **In progress: plan task 1 next** |
+| 3 Build onward | code, tests | **In progress: task 1 done, task 2 (spike) next** |
 
 Rules for the stages:
 - Do not write any mod code until the user accepts `plan.md`.
