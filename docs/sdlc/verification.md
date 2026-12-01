@@ -12,10 +12,12 @@ and section 8.
 | T3 Empty MG box, R | Pass | M249 and M60 boxes. The M249 reload takes about 8 s. |
 | T4 Double tap R, empty magazine (combat) | Pass | Needs a Workbench restart after any input config change. |
 | T4b Double tap R, part-filled magazine (combat) | Pass | Dropped at the player's feet when the reload ends. |
-| T5 Rebind combat reload | Not yet run | The controls menu entry was moved to its own "Keep Empty Mags" category. |
+| T5 Rebind combat reload | Pass | Own "Keep Empty Mags" category in Settings > Controls. |
 | T6 Part-filled magazine, R | Pass | Same as vanilla. |
 | T7 Change weapon during a reload | **Known issue KI-1** | See below. |
-| T8 AI reloads | Not yet run | |
+| T8 AI reloads | Pass | |
+| Gamepad double tap X, prone, MG combat reload | Pass | User: "Testing worked fine". |
+| Combat drop notification | Not yet run | Needs a Workbench restart (new config). |
 | T10 Script log | Pass | No KEM errors or warnings. |
 | Vanilla controls with the input override | Pass | Fire, reload and weapon swap work. |
 
