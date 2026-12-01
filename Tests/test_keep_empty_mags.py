@@ -1,4 +1,6 @@
 import re
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -95,12 +97,37 @@ class KeepEmptyMagsContractTests(unittest.TestCase):
         self.assertEqual(re.findall(r"m_NotificationKey (\w+)", conf), values)
         self.assertEqual(conf.count("SCR_NotificationInventoryItemName"), 3)
         for name in re.findall(r'^\s*Name "([^"]*)"', conf, re.M):
-            self.assertIn("%1", name)
+            self.assertTrue(name.startswith("#KEM-"), name)
         self.assertIn('Name "{7134157CA6B1FA8E}Configs/Notifications/Notifications.conf"',
                       Path(str(notifications) + ".meta").read_text())
         handler = HANDLER.read_text()
         for value in values:
             self.assertIn(f"ENotification.{value}", handler)
+
+    def test_player_facing_text_is_translated_into_every_language(self):
+        sys.path.insert(0, str(ROOT / "Tools"))
+        import export_string_table as export
+        items = dict(export.read_items(export.SOURCE.read_text(encoding="utf-8")))
+        used = set()
+        for conf in (ROOT / "Configs").rglob("*.conf"):
+            text = conf.read_text(encoding="utf-8")
+            used.update(re.findall(r'"#(KEM-\w+)"', text))
+            self.assertNotRegex(text, re.compile(r'(m_sDisplayName|^\s*Name) "[^#{]', re.M), f"untranslated text in {conf.name}")
+        self.assertTrue(used)
+        self.assertEqual(used, set(items))
+        for item_id, targets in items.items():
+            self.assertEqual(sorted(targets), sorted(export.LANGUAGES), item_id)
+            for language, text in targets.items():
+                self.assertTrue(text.strip(), f"{item_id} {language}")
+                if "Notification" in item_id:
+                    self.assertEqual(text.count("%1"), 1, f"{item_id} {language}")
+        stale = subprocess.run([sys.executable, str(ROOT / "Tools" / "export_string_table.py"), "--check"],
+                               capture_output=True, text=True)
+        self.assertEqual(stale.returncode, 0, stale.stdout)
+        gproj = (ROOT / "addon.gproj").read_text(encoding="utf-8")
+        for path in [export.SOURCE] + [ROOT / "Language" / f"KEM_localization.{l}.conf" for l in export.LANGUAGES]:
+            meta_name = re.search(r'Name "(\{[0-9A-F]{16}\}[^"]+)"', Path(str(path) + ".meta").read_text()).group(1)
+            self.assertIn(f'"{meta_name}"', gproj)
 
     def test_scripts_use_kem_prefix(self):
         for path in SCRIPTS.rglob("*.c"):

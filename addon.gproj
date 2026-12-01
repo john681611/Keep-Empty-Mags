@@ -7,6 +7,67 @@ GameProject {
  }
  Configurations {
   GameProjectConfig PC {
+   WidgetManagerSettings WidgetManagerSettings "{84B67D0E76CC6E9E}" {
+    StringTables {
+     StringTableDefinition "{753573742C49D58B}" {
+      StringTableSource "{1907902ACD72A73C}Language/KEM_localization.st"
+      Languages {
+       LanguageDefinition "{981BE45642D813E7}" {
+        Code "cs_cz"
+        StringTableRuntime "{5858AEA67A3F0CB8}Language/KEM_localization.cs_cz.conf"
+       }
+       LanguageDefinition "{F32C3488463A0ADD}" {
+        Code "de_de"
+        StringTableRuntime "{2CD2474FAAACBF2D}Language/KEM_localization.de_de.conf"
+       }
+       LanguageDefinition "{0DC5CF0FACC5AD7B}" {
+        Code "en_us"
+        StringTableRuntime "{08DF98D2E51687B3}Language/KEM_localization.en_us.conf"
+       }
+       LanguageDefinition "{F116527E3744067B}" {
+        Code "es_es"
+        StringTableRuntime "{C2B302FE0953270B}Language/KEM_localization.es_es.conf"
+       }
+       LanguageDefinition "{65F222B710A75E4B}" {
+        Code "fr_fr"
+        StringTableRuntime "{D77BF89D42E738C7}Language/KEM_localization.fr_fr.conf"
+       }
+       LanguageDefinition "{A008614FDEAF59FC}" {
+        Code "it_it"
+        StringTableRuntime "{345313F092A394EB}Language/KEM_localization.it_it.conf"
+       }
+       LanguageDefinition "{2BEA11157DC97569}" {
+        Code "ja_jp"
+        StringTableRuntime "{27FAF83EEA35A721}Language/KEM_localization.ja_jp.conf"
+       }
+       LanguageDefinition "{070B329F57FD012D}" {
+        Code "ko_kr"
+        StringTableRuntime "{480C495F990DBA47}Language/KEM_localization.ko_kr.conf"
+       }
+       LanguageDefinition "{A33469C4EB83790B}" {
+        Code "pl_pl"
+        StringTableRuntime "{B7AAAD2602855DE4}Language/KEM_localization.pl_pl.conf"
+       }
+       LanguageDefinition "{802AC579331F5C3D}" {
+        Code "pt_br"
+        StringTableRuntime "{5DAE9B8EDACBEE10}Language/KEM_localization.pt_br.conf"
+       }
+       LanguageDefinition "{9C785BCE9D98A5DD}" {
+        Code "ru_ru"
+        StringTableRuntime "{6EBBCF630EC563F3}Language/KEM_localization.ru_ru.conf"
+       }
+       LanguageDefinition "{7353D9EAF558227F}" {
+        Code "uk_ua"
+        StringTableRuntime "{D5AB0E55D28BEBC8}Language/KEM_localization.uk_ua.conf"
+       }
+       LanguageDefinition "{DA2DC2468934E1A2}" {
+        Code "zh_cn"
+        StringTableRuntime "{3BE34BDFC3346D3D}Language/KEM_localization.zh_cn.conf"
+       }
+      }
+     }
+    }
+   }
   }
   GameProjectConfig XBOX_ONE {
   }
