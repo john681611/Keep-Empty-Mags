@@ -15,8 +15,8 @@ All artifacts live in `docs/sdlc/`.
 |---|---|---|
 | 1 Plan | `docs/sdlc/intent.md` | Accepted and committed |
 | 2 Design | `docs/sdlc/spec.md` | Accepted and committed |
-| 3 Build prep | `docs/sdlc/plan.md` + finish this AGENTS.md | **Next. Not started.** |
-| 3 Build onward | code, tests | Blocked until the user accepts `plan.md` |
+| 3 Build prep | `docs/sdlc/plan.md` + finish this AGENTS.md | Accepted and committed |
+| 3 Build onward | code, tests | **In progress: plan task 1 next** |
 
 Rules for the stages:
 - Do not write any mod code until the user accepts `plan.md`.
@@ -25,15 +25,37 @@ Rules for the stages:
 - Commit after each accepted artifact. The user has not asked for a GitHub
   remote yet.
 
-## Next step: Stage 3 (Build prep)
+## Next step: Stage 3 (Build)
 
-1. Read `docs/sdlc/intent.md` and `docs/sdlc/spec.md`.
-2. Write `docs/sdlc/plan.md`: ordered tasks that start with the spike (S1 to
-   S4 in spec section 5). It must say how the result of S1 picks between
-   design 3.1 (intercept R) and fallback 3.4 (hold R to keep). Each task has a
-   done check.
-3. Finish this AGENTS.md (build and test commands, file layout, conventions).
-4. Get the user to sign off `plan.md`, then commit it.
+`docs/sdlc/plan.md` is accepted. Start plan task 1. Work one plan task at a time, get
+the user to sign off its "Done when" check, then commit.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `docs/sdlc/` | SDLC artifacts: `intent.md`, `spec.md`, `plan.md`, and later `spike.md` and `verification.md` |
+| `Scripts/Game/` | `KEM_` scripts (`KEM_Settings.c` holds the tuning constants) |
+| `Configs/System/` | Overrides of vanilla `chimeraInputCommon.conf` and `keyBindingMenu.conf` (made by the user with "Override in addon") |
+| `Tests/` | Python `unittest` static contract checks |
+| `_vanilla_ref/` | Gitignored vanilla copies for reading only |
+
+## Commands
+
+- Static tests, from this folder: `python -m unittest discover -s Tests`.
+- Script compile, Peer Tool, dedicated server and in-game tests need
+  Workbench. Agents cannot run them: give the user exact steps and record what
+  they report.
+
+## Conventions
+
+- `KEM_` prefix for classes, files, constants and input actions.
+- Change vanilla only with `modded class`, and call `super` / the vanilla
+  default on every path the mod does not handle (AI, non-empty magazines,
+  other players' characters).
+- Tuning values live only in `KEM_Settings.c`. A static test enforces this.
+- The plan's gate (task 2) picks design 3.1 or fallback 3.4. Record the choice
+  here once it is made.
 
 ## Vanilla reference files
 
