@@ -6,7 +6,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "Scripts"
 SETTINGS = SCRIPTS / "Game" / "KEM_Settings.c"
-TUNING = ("EXTRA_RELOAD_TIME_S", "DOUBLE_TAP_WINDOW_S", "KEEP_HOLD_TIME_S")
+HANDLER = SCRIPTS / "Game" / "KEM_CharacterCommandHandler.c"
+TUNING = {
+    "PICKUP_TIMEOUT_S": r"float PICKUP_TIMEOUT_S = \d+(\.\d+)?",
+    "COMBAT_RELOAD_ENABLED": r"bool COMBAT_RELOAD_ENABLED = (true|false)",
+    "COMBAT_RELOAD_ACTION": r'string COMBAT_RELOAD_ACTION = "KEM_\w+"',
+}
 
 
 def addon_files():
@@ -28,14 +33,27 @@ class KeepEmptyMagsContractTests(unittest.TestCase):
 
     def test_tuning_values_are_defined_once_in_settings(self):
         settings = SETTINGS.read_text()
-        for name in TUNING:
-            self.assertRegex(settings, rf"static const float {name} = \d+(\.\d+)?;")
+        for name, declaration in TUNING.items():
+            self.assertRegex(settings, rf"static const {declaration};")
         for path in SCRIPTS.rglob("*.c"):
             if path == SETTINGS:
                 continue
             text = path.read_text()
             for name in TUNING:
                 self.assertNotRegex(text, rf"\b{name}\s*=", f"{name} redefined in {path.name}")
+        for path in SCRIPTS.rglob("*.c"):
+            self.assertNotIn('"KEM_CombatReload"', "" if path == SETTINGS else path.read_text(),
+                             f"use KEM_Settings.COMBAT_RELOAD_ACTION in {path.name}")
+
+    def test_reload_override_always_runs_the_vanilla_reload(self):
+        # Spike finding: skipping HandleWeaponReloadingDefault blocks every reload and detach.
+        text = HANDLER.read_text()
+        body = re.search(r"override bool HandleWeaponReloading\(.*?\n\t\}", text, re.S).group(0)
+        returns = re.findall(r"return ([^;]+);", body)
+        self.assertTrue(returns)
+        for value in returns:
+            self.assertTrue(value.startswith("HandleWeaponReloadingDefault("), value)
+        self.assertNotIn("SetReloadWeapon", text)
 
     def test_scripts_use_kem_prefix(self):
         for path in SCRIPTS.rglob("*.c"):

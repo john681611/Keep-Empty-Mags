@@ -1,13 +1,12 @@
 //! Tuning values for Keep Empty Mags. Change them here only.
 class KEM_Settings
 {
-	//! Extra time a keep reload takes compared with vanilla, from the first reload press.
-	static const float EXTRA_RELOAD_TIME_S = 1.0;
+	//! How long to watch a reload before giving up. MG box reloads take about 8 s.
+	static const float PICKUP_TIMEOUT_S = 20;
 
-	//! How long a keep reload waits for a second tap before it detaches the magazine.
-	//! Must not be shorter than the double click time of the fast reload input.
-	static const float DOUBLE_TAP_WINDOW_S = 0.3;
+	//! Internal feature flag: the combat reload (double tap reload) drops the magazine, empty or not.
+	static const bool COMBAT_RELOAD_ENABLED = true;
 
-	//! Fallback design only: how long reload must be held to start a keep reload.
-	static const float KEEP_HOLD_TIME_S = 0.5;
+	//! Input action for the combat reload, defined in Configs/System/chimeraInputCommon.conf.
+	static const string COMBAT_RELOAD_ACTION = "KEM_CombatReload";
 }
