@@ -188,3 +188,65 @@ mods, and magazines that vanilla deletes when empty (F8).
   `SCR_CharacterInventoryStorageComponent.ReloadCurrentWeapon`.
 - **D3 Fallback if the reload cannot be intercepted: hold R to keep** (3.4),
   requested by the user at spec review.
+
+## 8. Amendment after the spike (supersedes sections 3.1 to 3.5)
+
+Source: [spike.md](spike.md). Status: accepted.
+
+**Design: vanilla reload, then pick up.**
+
+1. When the local player's reload starts (`WeaponIsStartReloading()`) with an
+   empty current magazine, remember that magazine entity. The reload is not
+   changed: `HandleWeaponReloadingDefault` always runs.
+2. Poll every 100 ms. Once `IsReloading()` is false and that magazine is on the
+   ground (it is its own root parent), call
+   `TryInsertItem(mag, EStoragePurpose.PURPOSE_DEPOSIT)`. If it fails (no room),
+   the magazine stays on the ground, as in vanilla.
+3. Stop watching after `KEM_Settings.PICKUP_TIMEOUT_S` (20 s), or if the
+   magazine is deleted or picked up by someone else.
+4. **Combat reload** (`KEM_CombatReload`, default double tap R, gamepad double
+   tap X). The first tap has already started the vanilla reload. The second
+   tap marks that reload as "combat", and the magazine is then **always
+   dropped**, empty or not:
+   - Empty: the pick-up is cancelled, so it stays on the ground.
+   - Part-filled: vanilla puts it back in inventory. When the reload ends, the
+     mod takes that magazine out of inventory onto the ground at the player's
+     feet (user decision: dropping at the end of the reload is acceptable).
+   - Faster: if spike S6 finds a way, the combat reload also plays faster. How
+     much faster is tuned later with a constant, keeping the movement
+     believable. If S6 finds no way, it ships at vanilla speed.
+   - If double tap R does not work well in play, other inputs are reconsidered
+     (for example hold R).
+5. To support the combat reload, the watch starts for **every** reload of the
+   local player's weapon, not only empty ones. It remembers the magazine that
+   was in the weapon at the start.
+
+New spike items (run before task 3):
+
+- **S6 speed:** find out whether the reload animation can be sped up from
+  script or config, for example a speed variable in the character animation
+  graph. Report the options and their costs. Graph edits are a last resort
+  (clash risk).
+- **S7 part-filled drop:** after a reload, take a specific magazine out of
+  inventory onto the ground (`TryRemoveItemFromStorage`, or an equivalent
+  drop) and confirm where it lands.
+
+Changes to requirements:
+
+- **R2 changed:** no extra reload time. The keep reload is exactly as fast as
+  vanilla (user decision: a part-filled magazine already goes back to inventory
+  with no time cost). `EXTRA_RELOAD_TIME_S`, `DOUBLE_TAP_WINDOW_S` and
+  `KEEP_HOLD_TIME_S` are removed. `PICKUP_TIMEOUT_S` is the only tuning value.
+- **R1 detail:** the empty is visible on the ground for the rest of the reload
+  animation before it goes into inventory. Accepted by the user as "not ideal
+  but not bad".
+- **R6 (multiplayer):** deferred until it works locally. The pick-up is called
+  on the owning client, as the vanilla inventory UI does. Whether the server
+  accepts it is checked in the acceptance tests. If it does not, the server does
+  the pick-up instead (old section 3.5).
+- **R3 changed:** `KEM_FastReload` becomes `KEM_CombatReload`. It always drops
+  the magazine (empty or part-filled) and is faster if S6 allows. Defaults:
+  double tap R, double tap X. Players can rebind it.
+- Risks K1, K3, K4 and K6 no longer apply. K2 (detach drops to ground) became
+  the design. New risk K7: no way to speed up the reload without editing the
+  animation graph (S6).

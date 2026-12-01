@@ -145,3 +145,31 @@ Throwaway code on a `spike` git branch. It is never merged.
 | K2 detach drops to the ground | Task 2 (S2), task 6 |
 | K3 reload right after detach fails | Task 2 (S3), task 4 |
 | K5 input config clash | Task 3, README known limits |
+
+## Amendment after the spike
+
+Source: [spike.md](spike.md) and spec section 8. Status: accepted.
+
+- **Task 2:** done locally. Gate result: "vanilla reload, then pick up" (neither
+  3.1 nor 3.4).
+- **Task 1 follow-up:** `KEM_Settings.c` keeps only `PICKUP_TIMEOUT_S = 20`.
+  The contract test is updated to match.
+- **Task 2b (new):** spike S6 (reload speed) and S7 (drop a part-filled
+  magazine after the reload), locally on the `spike` branch. Results go in
+  `spike.md`. **Done when:** S6 has a recommendation you accept, and S7 shows
+  where the magazine lands.
+- **Task 3:** only `KEM_CombatReload` (double tap R, double tap X). No
+  `KEM_KeepReload`.
+- **Task 4 (replaced):** `modded class SCR_CharacterCommandHandlerComponent`
+  remembers the weapon's magazine when the local player's reload starts, always
+  calls `HandleWeaponReloadingDefault`, and runs the watch from spec 8.
+  **Done when:** locally, rifle and MG box empties end up in inventory (tests
+  T1 and T3) and T6 (part-filled) is unchanged.
+- **Task 5:** the combat reload marks the current reload: the empty stays on the
+  ground, and a part-filled magazine is dropped from inventory at the end (S7).
+  Plus the speed-up if S6 found one. Same cancel hooks (weapon change, death and
+  so on) plus the 20 s limit.
+- **Task 6:** dropped from the local scope. It returns only if task 7 shows the
+  server rejects the client-side pick-up.
+- **Task 7:** run locally first, then peer client and dedicated server, as the
+  user asked.

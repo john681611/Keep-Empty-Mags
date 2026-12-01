@@ -16,7 +16,7 @@ All artifacts live in `docs/sdlc/`.
 | 1 Plan | `docs/sdlc/intent.md` | Accepted and committed |
 | 2 Design | `docs/sdlc/spec.md` | Accepted and committed |
 | 3 Build prep | `docs/sdlc/plan.md` + finish this AGENTS.md | Accepted and committed |
-| 3 Build onward | code, tests | **In progress: task 1 done, task 2 (spike) next** |
+| 3 Build onward | code, tests | **In progress: tasks 1-2 done; task 2b (spikes S6 speed, S7 part-filled drop) next** |
 
 Rules for the stages:
 - Do not write any mod code until the user accepts `plan.md`.
@@ -54,8 +54,9 @@ the user to sign off its "Done when" check, then commit.
   default on every path the mod does not handle (AI, non-empty magazines,
   other players' characters).
 - Tuning values live only in `KEM_Settings.c`. A static test enforces this.
-- The plan's gate (task 2) picks design 3.1 or fallback 3.4. Record the choice
-  here once it is made.
+- Design (spike gate result, spec section 8): vanilla reload runs unchanged,
+  then the empty magazine is picked up from the ground. Combat reload (double
+  tap R) always drops. Test locally first; multiplayer comes later (user request).
 
 ## Vanilla reference files
 
