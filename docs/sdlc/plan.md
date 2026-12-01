@@ -176,3 +176,7 @@ Source: [spike.md](spike.md) and spec section 8. Status: accepted.
   server rejects the client-side pick-up.
 - **Task 7:** run locally first, then peer client and dedicated server, as the
   user asked.
+- **Task 5b (new):** the drop notification for the combat reload (spec 8.1).
+- **Task 8 addition:** before publishing, move all player-facing text to a
+  string table (`#KEM_...` keys, like ACE's `#ACE_...`) and translate it into
+  every game language.

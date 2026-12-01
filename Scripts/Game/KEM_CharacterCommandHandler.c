@@ -113,11 +113,22 @@ modded class SCR_CharacterCommandHandlerComponent
 			IEntity root = m_KEM_WatchedMagazine.GetRootParent();
 			if (root == m_KEM_WatchedMagazine && !m_bKEM_Combat)
 				inventory.TryInsertItem(m_KEM_WatchedMagazine, EStoragePurpose.PURPOSE_DEPOSIT);
-			else if (root == m_OwnerEntity && m_bKEM_Combat)
-				inventory.TryRemoveItemFromInventory(m_KEM_WatchedMagazine);
+			else if (root == m_KEM_WatchedMagazine && m_bKEM_Combat)
+				KEM_NotifyDropped(m_KEM_WatchedMagazine);
+			else if (root == m_OwnerEntity && m_bKEM_Combat && inventory.TryRemoveItemFromInventory(m_KEM_WatchedMagazine))
+				KEM_NotifyDropped(m_KEM_WatchedMagazine);
 		}
 
 		KEM_StopWatch();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Local "<magazine> dropped" notification after a combat reload.
+	protected void KEM_NotifyDropped(notnull IEntity magazine)
+	{
+		RplComponent replication = RplComponent.Cast(magazine.FindComponent(RplComponent));
+		if (replication)
+			SCR_NotificationsComponent.SendLocal(ENotification.KEM_MAGAZINE_DROPPED, replication.Id());
 	}
 
 	//------------------------------------------------------------------------------------------------

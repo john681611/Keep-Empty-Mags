@@ -254,3 +254,17 @@ Changes to requirements:
 - Risks K1, K3, K4 and K6 no longer apply. K2 (detach drops to ground) became
   the design. K7 (no speed-up without graph edits) was confirmed by S6, and
   the speed-up was dropped.
+
+### 8.1 Additions after local testing (user requests)
+
+- **Drop notification:** when a combat reload drops the magazine, the local
+  player sees a vanilla-style notification naming it ("<magazine name>
+  dropped"). It uses vanilla `SCR_NotificationInventoryItemName` with the
+  magazine's replication ID, a `modded enum ENotification` value
+  `KEM_MAGAZINE_DROPPED`, and a `Configs/Notifications/Notifications.conf`
+  override (the same approach as ACE Anvil).
+- **Translations before release:** every player-facing text (controls menu
+  category and entry, notification) moves to a string table and is translated
+  into all game languages before the mod is published.
+- **Known issue KI-1** (switching weapon mid-reload can lose the combat drop):
+  accepted as low priority, see [verification.md](verification.md).

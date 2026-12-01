@@ -86,6 +86,19 @@ class KeepEmptyMagsContractTests(unittest.TestCase):
         self.assertNotEqual(categories[0][0], "6B02FB1C73CB4D61")
         self.assertEqual(re.findall(r'm_sActionName "(\w+)"', text), [setting("COMBAT_RELOAD_ACTION")])
 
+    def test_drop_notification_is_declared_and_configured(self):
+        notifications = ROOT / "Configs" / "Notifications" / "Notifications.conf"
+        enum = re.search(r"modded enum ENotification\s*\{(.*?)\}", (SCRIPTS / "Game" / "KEM_Notifications.c").read_text(), re.S).group(1)
+        values = re.findall(r"\b(KEM_\w+)\b", enum)
+        self.assertEqual(values, ["KEM_MAGAZINE_DROPPED"])
+        conf = notifications.read_text()
+        self.assertEqual(re.findall(r"m_NotificationKey (\w+)", conf), values)
+        self.assertIn("SCR_NotificationInventoryItemName", conf)
+        self.assertIn("%1", re.search(r'^\s*Name "([^"]*)"', conf, re.M).group(1))
+        self.assertIn('Name "{7134157CA6B1FA8E}Configs/Notifications/Notifications.conf"',
+                      Path(str(notifications) + ".meta").read_text())
+        self.assertIn("ENotification.KEM_MAGAZINE_DROPPED", HANDLER.read_text())
+
     def test_scripts_use_kem_prefix(self):
         for path in SCRIPTS.rglob("*.c"):
             self.assertTrue(path.name.startswith("KEM_"), path.name)
