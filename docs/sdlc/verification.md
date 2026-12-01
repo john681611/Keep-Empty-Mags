@@ -17,7 +17,7 @@ and section 8.
 | T7 Change weapon during a reload | **Known issue KI-1** | See below. |
 | T8 AI reloads | Pass | |
 | Gamepad double tap X, prone, MG combat reload | Pass | User: "Testing worked fine". |
-| Combat drop notification | Not yet run | Needs a Workbench restart (new config). |
+| Combat drop notification | Pass | Empty/partial/full wording added afterwards, retest. |
 | T10 Script log | Pass | No KEM errors or warnings. |
 | Vanilla controls with the input override | Pass | Fire, reload and weapon swap work. |
 

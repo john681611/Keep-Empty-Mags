@@ -123,12 +123,21 @@ modded class SCR_CharacterCommandHandlerComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Local "<magazine> dropped" notification after a combat reload.
+	//! Local "<magazine> dropped (empty|partial|full)" notification after a combat reload.
 	protected void KEM_NotifyDropped(notnull IEntity magazine)
 	{
 		RplComponent replication = RplComponent.Cast(magazine.FindComponent(RplComponent));
-		if (replication)
-			SCR_NotificationsComponent.SendLocal(ENotification.KEM_MAGAZINE_DROPPED, replication.Id());
+		BaseMagazineComponent ammo = BaseMagazineComponent.Cast(magazine.FindComponent(BaseMagazineComponent));
+		if (!replication || !ammo)
+			return;
+
+		ENotification notification = ENotification.KEM_MAGAZINE_DROPPED_PARTIAL;
+		if (ammo.GetAmmoCount() == 0)
+			notification = ENotification.KEM_MAGAZINE_DROPPED_EMPTY;
+		else if (ammo.GetAmmoCount() >= ammo.GetMaxAmmoCount())
+			notification = ENotification.KEM_MAGAZINE_DROPPED_FULL;
+
+		SCR_NotificationsComponent.SendLocal(notification, replication.Id());
 	}
 
 	//------------------------------------------------------------------------------------------------
