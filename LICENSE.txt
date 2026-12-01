@@ -1,0 +1,8 @@
+Keep Empty Mags
+Copyright (c) 2026 john681611
+
+Licensed under the Arma Public License (APL):
+https://www.bohemia.net/community/licenses/arma-public-license
+
+You may share and adapt this mod for non-commercial use in Arma games only,
+with attribution. The full licence text at the link above is the binding version.

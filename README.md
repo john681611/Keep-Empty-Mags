@@ -52,3 +52,7 @@ on the floor.
 - After changing any input config, restart Workbench. Input configs only load
   at startup.
 - Design history: `docs/sdlc/` (intent, spec, plan, spike, verification).
+
+## Licence
+
+[Arma Public License (APL)](https://www.bohemia.net/community/licenses/arma-public-license). See `LICENSE.txt`.

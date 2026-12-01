@@ -1,6 +1,6 @@
 # Spike results (plan task 2)
 
-Author: john681611. Status: done, local only. Code: `spike` branch (commits
+Author: john681611. Status: done, local only. Code: local `spike` branch, not published (commits
 `571e55e` to `592354b`). Tested in Workbench play mode on the host (local
 player). The peer client and dedicated server were deferred at the user's
 request: get it working locally first.
