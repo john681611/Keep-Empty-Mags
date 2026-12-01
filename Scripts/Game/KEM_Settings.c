@@ -7,6 +7,7 @@ class KEM_Settings
 	//! Internal feature flag: the combat reload (double tap reload) drops the magazine, empty or not.
 	static const bool COMBAT_RELOAD_ENABLED = true;
 
-	//! Input action for the combat reload, defined in Configs/System/chimeraInputCommon.conf.
+	//! Input action and context for the combat reload, defined in Configs/System/chimeraInputCommon.conf.
 	static const string COMBAT_RELOAD_ACTION = "KEM_CombatReload";
+	static const string COMBAT_RELOAD_CONTEXT = "KEM_CombatReloadContext";
 }

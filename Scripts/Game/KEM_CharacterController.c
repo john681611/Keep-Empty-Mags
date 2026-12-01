@@ -2,6 +2,15 @@
 modded class SCR_CharacterControllerComponent
 {
 	//------------------------------------------------------------------------------------------------
+	override void OnPrepareControls(IEntity owner, ActionManager am, float dt, bool player)
+	{
+		super.OnPrepareControls(owner, am, dt, player);
+
+		if (player && KEM_Settings.COMBAT_RELOAD_ENABLED)
+			am.ActivateContext(KEM_Settings.COMBAT_RELOAD_CONTEXT);
+	}
+
+	//------------------------------------------------------------------------------------------------
 	protected override void OnControlledByPlayer(IEntity owner, bool controlled)
 	{
 		super.OnControlledByPlayer(owner, controlled);

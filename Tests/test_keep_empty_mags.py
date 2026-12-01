@@ -11,7 +11,13 @@ TUNING = {
     "PICKUP_TIMEOUT_S": r"float PICKUP_TIMEOUT_S = \d+(\.\d+)?",
     "COMBAT_RELOAD_ENABLED": r"bool COMBAT_RELOAD_ENABLED = (true|false)",
     "COMBAT_RELOAD_ACTION": r'string COMBAT_RELOAD_ACTION = "KEM_\w+"',
+    "COMBAT_RELOAD_CONTEXT": r'string COMBAT_RELOAD_CONTEXT = "KEM_\w+"',
 }
+INPUT_CONF = ROOT / "Configs" / "System" / "chimeraInputCommon.conf"
+
+
+def setting(name):
+    return re.search(rf'static const string {name} = "(\w+)";', SETTINGS.read_text()).group(1)
 
 
 def addon_files():
@@ -54,6 +60,22 @@ class KeepEmptyMagsContractTests(unittest.TestCase):
         for value in returns:
             self.assertTrue(value.startswith("HandleWeaponReloadingDefault("), value)
         self.assertNotIn("SetReloadWeapon", text)
+
+    def test_input_override_adds_named_entries_only(self):
+        # A plain string list in an override would replace vanilla's list, so only named
+        # Action and ActionContext entries may appear.
+        text = INPUT_CONF.read_text()
+        action = setting("COMBAT_RELOAD_ACTION")
+        context = setting("COMBAT_RELOAD_CONTEXT")
+        self.assertEqual(re.findall(r"^\s*Action (\w+) \{", text, re.M), [action])
+        self.assertEqual(re.findall(r"^\s*ActionContext (\w+) \{", text, re.M), [context])
+        refs = re.search(rf"ActionContext {context} \{{.*?ActionRefs \{{(.*?)\}}", text, re.S).group(1)
+        self.assertEqual(re.findall(r'"(\w+)"', refs), [action])
+        ids = re.findall(r'"\{([0-9A-F]{16})\}"', text)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertIn('Input "keyboard:KC_R"', text)
+        self.assertIn('Input "gamepad0:x"', text)
+        self.assertEqual(text.count("Filter InputFilterDoubleClick"), 2)
 
     def test_scripts_use_kem_prefix(self):
         for path in SCRIPTS.rglob("*.c"):
