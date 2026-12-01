@@ -23,7 +23,8 @@ keep), and later tasks list what changes for each.
   default on every path the mod does not handle (spec R4, R5).
 - Scripts in `Scripts/Game/`, configs in `Configs/`, static tests in `Tests/`
   (Python `unittest`, same style as the other addons in this folder).
-- Vanilla copies stay in `_vanilla_ref/` (gitignored). No `_DUPE` file may
+- Vanilla copies live outside the addon (`..\..\vanilla_ref\KeepEmptyMags\`), because
+  Workbench publishes the whole addon folder. No `_DUPE` file may
   remain in the addon.
 
 ## Tasks
@@ -34,7 +35,7 @@ keep), and later tasks list what changes for each.
   the double tap window and (fallback only) the hold time.
 - Create `Tests/test_keep_empty_mags.py` with the first contract checks:
   - `addon.gproj` depends only on `58D0FB3206B6F859`.
-  - No `*_DUPE*` file exists outside `_vanilla_ref/`.
+  - No `*_DUPE*` file and no vanilla copy exists inside the addon.
   - The extra reload time is defined once, in `KEM_Settings.c`, and is not
     repeated as a literal anywhere else.
 - **Done when:** `python -m unittest discover -s Tests` passes, and Workbench

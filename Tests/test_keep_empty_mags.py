@@ -25,8 +25,7 @@ def setting(name):
 
 def addon_files():
     for path in ROOT.rglob("*"):
-        relative = path.relative_to(ROOT).parts
-        if path.is_file() and relative[0] not in (".git", "_vanilla_ref"):
+        if path.is_file() and path.relative_to(ROOT).parts[0] != ".git":
             yield path
 
 
@@ -36,7 +35,9 @@ class KeepEmptyMagsContractTests(unittest.TestCase):
         block = re.search(r"Dependencies \{(.*?)\}", project, re.S).group(1)
         self.assertEqual(re.findall(r'"(\w+)"', block), ["58D0FB3206B6F859"])
 
-    def test_no_workbench_duplicates_inside_addon(self):
+    def test_no_vanilla_copies_inside_addon(self):
+        # Workbench packs the whole addon folder on publish, so vanilla copies must live outside it.
+        self.assertFalse((ROOT / "_vanilla_ref").exists())
         duplicates = [str(p.relative_to(ROOT)) for p in addon_files() if "_DUPE" in p.name]
         self.assertEqual(duplicates, [])
 

@@ -39,7 +39,7 @@ the user to sign off its "Done when" check, then commit.
 | `Scripts/Game/` | `KEM_` scripts (`KEM_Settings.c` holds the tuning constants) |
 | `Configs/System/` | Overrides of vanilla `chimeraInputCommon.conf` and `keyBindingMenu.conf` (made by the user with "Override in addon") |
 | `Tests/` | Python `unittest` static contract checks |
-| `_vanilla_ref/` | Gitignored vanilla copies for reading only |
+| `..\..\vanilla_ref\KeepEmptyMags\` | Vanilla copies for reading only. Kept outside the addon so they are never published |
 
 ## Commands
 
@@ -74,11 +74,12 @@ the user to sign off its "Done when" check, then commit.
 
 ## Vanilla reference files
 
-- Agents cannot extract the vanilla `.pak` files. Ask the user to copy vanilla
-  files out of Workbench. Workbench "DUPE" saves the copy *inside this addon*
-  as `<name>_DUPE.c` / `.conf`. Move it straight into `_vanilla_ref/`
-  (gitignored) and delete the `.meta` file, or the duplicate classes compile
-  into the mod.
+- Vanilla scripts: read them from GitHub (`BohemiaInteractive/Arma-Reforger-Script-Diff`).
+  For other vanilla files, ask the user to copy them out of Workbench. Workbench
+  "DUPE" saves the copy *inside this addon* as `<name>_DUPE.c` / `.conf`. Move it
+  at once to `..\..\vanilla_ref\KeepEmptyMags\` (outside the addons folder, so it
+  is never published) and delete its `.meta` file, or the duplicate classes
+  compile into the mod.
 - The vanilla `resourceDatabase.rdb` lists every vanilla file path, which is
   useful for naming the exact files to request.
 - The Script API docs are at

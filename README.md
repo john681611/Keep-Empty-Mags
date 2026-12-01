@@ -3,6 +3,9 @@
 An Arma Reforger mod (base game only) that keeps your empty magazines when you
 reload, and adds a separate reload that drops the magazine on purpose.
 
+> Built with an AI coding agent (GitHub Copilot) for the code, research and
+> translations, directed, reviewed and play-tested by john681611.
+
 Since 1.9 you can refill rifle magazines from box magazines of a matching
 calibre, so empty magazines are worth keeping. In vanilla, reloading drops them
 on the floor.
