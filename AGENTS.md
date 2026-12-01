@@ -16,7 +16,7 @@ All artifacts live in `docs/sdlc/`.
 | 1 Plan | `docs/sdlc/intent.md` | Accepted and committed |
 | 2 Design | `docs/sdlc/spec.md` | Accepted and committed |
 | 3 Build prep | `docs/sdlc/plan.md` + finish this AGENTS.md | Accepted and committed |
-| 3 Build onward | code, tests | **In progress: tasks 1-5 done locally; task 7 (acceptance: local, then multiplayer) next** |
+| 3 Build onward | code, tests | **Local build done; task 8 wrap-up done; next: publish (user), then task 7 multiplayer tests** |
 
 Rules for the stages:
 - Do not write any mod code until the user accepts `plan.md`.
@@ -43,6 +43,8 @@ the user to sign off its "Done when" check, then commit.
 ## Commands
 
 - Static tests, from this folder: `python -m unittest discover -s Tests`.
+- After editing `Language/KEM_localization.st`: `python Tools/export_string_table.py`
+  (the tests fail if the per-language files are out of date).
 - Script compile, Peer Tool, dedicated server and in-game tests need
   Workbench. Agents cannot run them: give the user exact steps and record what
   they report.
@@ -62,6 +64,12 @@ the user to sign off its "Done when" check, then commit.
   startup: after changing them the user must restart Workbench, F7 is not enough.
 - The `spike` branch is kept as an archive (`spike.md` cites its commits). Never
   merge it.
+
+- All player-facing text is a `#KEM-...` string table key, translated into all 13
+  languages. Never put plain English in a config.
+- Vanilla scripts for the current game version are on GitHub:
+  `BohemiaInteractive/Arma-Reforger-Script-Diff`. Read them with `gh api`; only
+  ask the user to DUPE configs or other non-script files.
 
 ## Vanilla reference files
 
