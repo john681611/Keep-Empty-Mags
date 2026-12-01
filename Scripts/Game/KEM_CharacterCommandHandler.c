@@ -31,6 +31,9 @@ modded class SCR_CharacterCommandHandlerComponent
 	//! Marks the reload that is running, or starts one.
 	void KEM_RequestCombatReload()
 	{
+		// KEM_DEBUG: remove after the double tap is confirmed.
+		Print(string.Format("[KEM_DEBUG] combat reload requested, watching=%1 local=%2", m_bKEM_Watching, KEM_IsLocalPlayer()), LogLevel.WARNING);
+
 		if (!KEM_Settings.COMBAT_RELOAD_ENABLED || !KEM_IsLocalPlayer())
 			return;
 
